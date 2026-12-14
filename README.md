@@ -1,0 +1,1 @@
+# VisionSpark-Week1-Structured-Output-AI-Assistant
