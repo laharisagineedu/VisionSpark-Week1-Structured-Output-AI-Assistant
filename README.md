@@ -1,89 +1,52 @@
-# VisionSpark-Week1-Structured-Output-AI-Assistant
+# VisionSpark Week 1 — Structured Output AI Assistant
 
-# VisionSpark Week 1
-## Structured Output AI Assistant
+## Project overview
+A Python student-service-desk message router. It classifies messages into exactly four permitted categories: **admission**, **fees**, **laboratory**, and **general**. It demonstrates prompt engineering, JSON serialization/parsing, schema validation, and error handling.
 
-### Project Description
-A Python-based Student Service Desk Assistant developed
-using prompt engineering and structured JSON responses.
+## Assignment deliverables
+- `main.py`: message routing, prompt construction, JSON parsing, and validation.
+- `prompts.py`: two prompt versions and three few-shot examples.
+- `test_cases.py`: unit tests for routing, JSON schema, malformed output, invalid input, and prompt examples.
+- `held_out_tests.py`: separate held-out message set.
+- `evaluation_report.md`: test commands and results.
 
-The assistant classifies student queries into four categories:
-- Admission
-- Fees
-- Laboratory
-- General
+## Requirements
+- Python 3.8 or newer
+- No third-party packages required
 
-### Project Files
-
-| File | Description |
-|---|---|
-| main.py | Main Python application |
-| prompts.py | Two prompt versions and few-shot examples |
-| test_cases.py | Main test dataset with 12 messages |
-| held_out_tests.py | Separate held-out test dataset |
-| evaluation_report.md | Testing and evaluation report |
-
-### Requirements
-- Python 3.8 or above
-- No external Python packages required
-
-### Installation
-
-1. Install Python.
-2. Download or clone this repository.
-3. Open the project folder in a terminal.
-
-### Execution Commands
-
-Run the main application:
-
+## Run the assistant
 ```bash
 python main.py
 ```
+Enter a student query. Type `exit` to stop.
 
-Run the main test cases:
-
+## Run tests
 ```bash
 python -m unittest test_cases -v
-```
-
-Run the held-out test dataset:
-
-```bash
 python held_out_tests.py
 ```
 
-### Execution Mode
-This project currently uses an offline,
-keyword-based mock implementation.
+## Output format
+Successful response:
+```json
+{
+  "category": "laboratory",
+  "message": "Where is the computer laboratory?",
+  "response": "Please contact your department or laboratory in-charge for lab access and practical assistance.",
+  "status": "success"
+}
+```
 
-No paid API key or internet connection
-is required to run the Python application.
+Invalid input returns a JSON error object:
+```json
+{
+  "status": "error",
+  "error": "Message must be a non-empty string."
+}
+```
 
-### JSON Output
-The application generates structured JSON
-containing:
-- category
-- message
-- response
-- status
+## Implementation note
+This is an **offline demonstration**. The two prompts and few-shot examples are prepared for an LLM-based implementation, and `parse_and_validate_json()` validates JSON text returned by a model. The runnable assistant uses a deterministic local keyword router so it works without an API key. It does not claim to call a live LLM.
 
-### Error Handling
-The application checks empty messages,
-invalid input types and JSON validity.
-
-### Known Limitations
-- Uses keyword-based classification.
-- Does not use a real LLM.
-- Responses are predefined.
-- Classification may not understand every
-  possible variation of a student query.
-
-### Future Improvements
-- Integrate a real language model.
-- Improve classification accuracy.
-- Add more test cases.
-- Develop a graphical user interface.
-
-### Author
-Developed as part of the VisionSpark Week 1 Internship.
+## Limitations
+Keyword routing may not understand every paraphrase or ambiguous message. Responses are predefined and intentionally avoid inventing college-specific policies or contact details.
